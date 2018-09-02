@@ -1,32 +1,31 @@
+## PREFACE
 
-PREFACE
--------
 This module provides flexible voting widgets for nodes and comments.
 Administrators can add multiple widgets and define an unlimited number of
 buttons.
 
-CONTENTS
---------
-1. Installation
-2. Configuration
-2.1. Widget configuration
-2.2. Options
-2.3. Bot detection
-3. Widget types
-4. Theming
-5. Voting results
-6. Views integration
-7. Expiration (close voting on a specified date)
-8. Using rate in blocks or panels
-9. Hooks
+## CONTENTS
 
-1. Installation
---------------------------------------------------------------------------------
+* Installation
+* Configuration
+  * Widget configuration
+  * Options
+  * Bot detection
+* Widget types
+* Theming
+* Voting results
+* Views integration
+* Expiration (close voting on a specified date)
+* Using rate in blocks or panels
+* Hooks
+
+## Installation
+
 Before installing Rate, you need VotingAPI. If not already installed, download
-the latest stable version at http://drupal.org/project/votingapi
+the latest stable version at https://github.com/backdrop-contrib/votingapi
 Please follow the readme file provided by VotingAPI on how to install.
 
-Copy Rate into your modules directory (i.e. sites/all/modules) and enable Rate
+Copy Rate into your modules directory (i.e. /modules) and enable Rate
 (on admin/modules).
 
 Optional modules:
@@ -37,8 +36,8 @@ Optional modules:
 * Date
   The date module is a requirement for the Rate Expiration module.
 
-2. Configuration
---------------------------------------------------------------------------------
+## Configuration
+
 After installation, the configuration page will be available at
 admin/structure/rate. This page shows a list with available widgets. Each widget
 have an edit and delete link. You can add a tab on the form below 'Add widget'.
@@ -49,8 +48,8 @@ configuration (see §2.1).
 If you want users other than admin to access the voting results page, you need
 to give them the "view rate results page" permission on admin/user/permissions.
 
-2.1. Widget configuration
--------------------------
+### Widget configuration
+
 The elements on the widget configuration form are explained in this paragraph.
 Note that some elements may not be available depending on the widget type you
 use, these are "Value type", "Options" and "Translate options".
@@ -139,8 +138,8 @@ use, these are "Value type", "Options" and "Translate options".
     The widget is not visible to the user if he does not have the permission to
     vote.
 
-2.2. Options
-------------
+### Options
+
 Options are the "buttons" dispayed in the widget. These can be visually
 different, depending on the theming. Options are generated as HTML links by
 default.
@@ -160,8 +159,8 @@ up" must have the value '1', "thumbs down" the value '-1' and "neutral" '0'. For
 'Options', you may use any number as long as they are unique. It doesn't have to
 make sense as they are only used for storage.
 
-2.3. Bot detection
---------------------------------------------------------------------------------
+### Bot detection
+
 The Rate module is able to detect bots in three ways:
 
 * Based on user agent string
@@ -182,8 +181,8 @@ bad strings in the 'rate_bot_agent' table. Percent signs ("%") can be used as
 wildcards. A string can be for example "%GoogleBot%" or just "%bot%". Patterns
 are case insensitive. The id field is for identification and has no meaning.
 
-3. Widget types
---------------------------------------------------------------------------------
+## Widget types
+
 Technically, widget types are sets of "value types" and "options" (see §2.1).
 They are called 'templates' in code.
 
@@ -205,8 +204,8 @@ are provided by the rate module:
 * Emotion
 * Yes / no
 
-4. Theming
---------------------------------------------------------------------------------
+## Theming
+
 Default templates for theming are:
 
 * rate-widget.tpl.php
@@ -275,8 +274,8 @@ case, the widget can be used as:
 
 Replace NAME by the widget's machine readable name.
 
-5. Voting results
---------------------------------------------------------------------------------
+## Voting results
+
 Voting results are available on the voting results page. You can get there by
 clicking the "Voting results" tab on the node page. Note that this tab is hidden
 if the node does not have any rate widgets or if you do not have the
@@ -288,8 +287,8 @@ activity on all days.
 
 The voting results page is only available for nodes.
 
-6. Views integration
---------------------------------------------------------------------------------
+## Views integration
+
 This module provides views integration via the VotingAPI module. To add a rate
 widget in your view, first add a relation to "Node: Vote results" for nodes or
 "Comment: Vote results" for comments. You have to configure a few options here.
@@ -312,8 +311,8 @@ When using a view on nodes, you are advised to add the "Node: Type" field to
 your view fields. If you do not, an additional query will be executed per row.
 You may exclude this field from display.
 
-7. Expiration (close voting on a specified date)
---------------------------------------------------------------------------------
+## Expiration (close voting on a specified date)
+
 The optional Rate Expiration module allows you to close voting on a specified
 date. When adding or editing a rate widget, you will find the following options:
 
@@ -324,8 +323,8 @@ date. When adding or editing a rate widget, you will find the following options:
   When checked, the start- en enddates for voting can be set in the node edit
   form.
 
-8. Using rate in blocks or panels
---------------------------------------------------------------------------------
+## Using rate in blocks or panels
+
 You can place the rate widget on a node page in a block or (mini) panel. Add
 a custom block with the PHP code input filter or a panel with PHP code and use
 the following code:
@@ -346,8 +345,8 @@ print rate_embed($node, 'NAME', RATE_COMPACT);
 print rate_embed($node, 'NAME', RATE_DISABLED);
 print rate_embed($node, 'NAME', RATE_CLOSED);
 ```
-9. Hooks
---------------------------------------------------------------------------------
+## Hooks
+
 Hooks for modules are documented in rate.hooks.inc.
 
 There are two Javascript hooks available; eventBeforeRate and eventAfterRate.
